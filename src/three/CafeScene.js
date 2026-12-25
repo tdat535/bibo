@@ -348,9 +348,9 @@ export class CafeScene {
 
   _buildCounterPolaroid() {
     const group = new THREE.Group();
-    group.position.set(1.32, 1.24, 0.55);
-    group.rotation.y = -0.35;
-    group.rotation.x = -0.1;
+    group.position.set(1.06, 1.24, 0.48);
+    group.rotation.y = -0.32;
+    group.rotation.x = -0.08;
 
     const backing = new THREE.Mesh(
       new THREE.BoxGeometry(0.68, 0.78, 0.04),
@@ -669,9 +669,9 @@ export class CafeScene {
     const aspect = w / h;
     this.camera.aspect = aspect;
     if (aspect < 0.72) {
-      // Narrow portrait phones: pull camera back so counter props + Polaroid + character all fit!
-      this.baseCamZ = 6.15;
-      this.baseLookY = 1.42;
+      // Narrow portrait phones: frame character ears/hat + cup + 3D Polaroid cleanly in center gap!
+      this.baseCamZ = 6.55;
+      this.baseLookY = 1.78;
     } else if (aspect < 0.95) {
       this.baseCamZ = 5.45;
       this.baseLookY = 1.48;
