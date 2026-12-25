@@ -27,6 +27,24 @@ body {
   display: block;
 }
 
+/* Cute Scalloped Café Awning Trim at Top */
+.cafe-awning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 24;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff7096 0 26px,
+    #fff7f2 26px 52px
+  );
+  border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 12px rgba(45, 18, 36, 0.22);
+}
+
 /* ==================== OVERLAYS & MODALS ==================== */
 .overlay {
   position: fixed;
@@ -45,13 +63,39 @@ body {
   max-width: 372px;
   max-height: 90dvh;
   overflow-y: auto;
-  background: linear-gradient(180deg, #fffdf9 0%, #fff1f5 100%);
-  border: 3px solid #ffd1df;
-  border-radius: 26px;
+  background: linear-gradient(180deg, #fffefb 0%, #fff2f6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
   padding: 20px 16px;
   text-align: center;
   color: #4a2838;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 24px 54px rgba(18, 10, 28, 0.45), 0 0 0 3px rgba(255, 198, 218, 0.55);
+  animation: modalSpring 0.36s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes modalSpring {
+  from { opacity: 0; transform: scale(0.92) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.title-photo-thumb {
+  width: 96px;
+  height: 96px;
+  margin: 2px auto 10px;
+  padding: 5px 5px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #ffd6e5;
+  box-shadow: 0 8px 18px rgba(180, 70, 110, 0.2);
+  transform: rotate(-3deg);
+}
+
+.title-photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
 }
 
 .title-badge {
@@ -62,7 +106,19 @@ body {
   color: #d93b6b;
   font-size: 11px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+
+.love-days-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff0f5, #ffe3ec);
+  border: 1.5px solid #ffb3c6;
+  color: #c93349;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .title-card h1 {
@@ -135,7 +191,7 @@ body {
 /* ==================== TOP STATS BAR ==================== */
 .hud-stats {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
   left: 10px;
   right: 10px;
   max-width: 440px;
@@ -231,7 +287,7 @@ body {
 /* ==================== ORDER TICKET (CAFÉ RECEIPT STYLE) ==================== */
 .order-ticket {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 46px);
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
   left: 12px;
   right: 12px;
   z-index: 22;
@@ -458,13 +514,18 @@ body {
   padding: 7px 11px;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 180, 205, 0.65);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   color: #543242;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(80, 30, 55, 0.07);
+  box-shadow: 0 2px 6px rgba(80, 30, 55, 0.08);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bp-chip:active {
+  transform: scale(0.93);
 }
 
 .bp-chip.selected {
@@ -607,17 +668,41 @@ body {
 }
 
 .btn-serve {
+  position: relative;
+  overflow: hidden;
   flex: 1;
   padding: 10px 12px;
   border: none;
-  border-radius: 13px;
-  background: linear-gradient(180deg, #ff7096, #e84a5f);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff7096, #e84a5f);
   color: #fff;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 0 #b82942;
+  box-shadow: 0 4px 0 #b82942, 0 8px 18px rgba(232, 74, 95, 0.35);
+  transition: transform 0.14s ease;
+}
+
+.btn-serve:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-22deg);
+  animation: serveShimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes serveShimmer {
+  0%, 100% { left: -60%; }
+  55% { left: 130%; }
+}
+
+.btn-serve:active:not(:disabled) {
+  transform: translateY(2px);
 }
 
 .btn-serve:disabled {

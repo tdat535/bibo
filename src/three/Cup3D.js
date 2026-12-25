@@ -27,6 +27,8 @@ export class Cup3D {
     this.iceCubes = [];
     this.spillDrops = [];
     this.decoMeshes = [];
+    this.iceCount = -1;
+    this.steamPuffs = [];
 
     // Shared geometries/materials for clean reuse
     this.shared = {
@@ -191,6 +193,27 @@ export class Cup3D {
     this.stickerMesh.visible = false;
     this.group.add(this.stickerMesh);
 
+    // 3D Warm Steam Puffs (shown when drink is hot: Không đá!)
+    this.steamGroup = new THREE.Group();
+    const steamGeo = new THREE.SphereGeometry(0.085, 10, 10);
+    for (let i = 0; i < 6; i++) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      });
+      const puff = new THREE.Mesh(steamGeo, mat);
+      this.steamGroup.add(puff);
+      this.steamPuffs.push({
+        mesh: puff,
+        phase: i / 6,
+        xOff: (Math.random() - 0.5) * 0.22,
+        zOff: (Math.random() - 0.5) * 0.16,
+      });
+    }
+    this.group.add(this.steamGroup);
+
     this.scene.add(this.group);
   }
 
@@ -252,6 +275,8 @@ export class Cup3D {
     this.fallingToppings = [];
     this._clearGroup(this.iceGroup, false);
     this.iceCubes = [];
+    this.iceCount = -1;
+    this.steamPuffs.forEach((p) => { p.mesh.material.opacity = 0; });
     this._clearGroup(this.decoGroup, false);
     this.decoMeshes = [];
 
@@ -296,6 +321,7 @@ export class Cup3D {
   }
 
   setIce(count) {
+    this.iceCount = count;
     this._clearGroup(this.iceGroup, false);
     this.iceCubes = [];
     for (let i = 0; i < count; i++) {
@@ -496,6 +522,24 @@ export class Cup3D {
           item.vy = -item.vy * 0.25;
         }
       }
+    }
+
+    // Warm rising 3D steam puffs when drink is hot (Không đá) & poured
+    const showSteam = this.iceCount === 0 && this.fill > 0.2;
+    for (const sp of this.steamPuffs) {
+      if (!showSteam) {
+        sp.mesh.material.opacity = 0;
+        continue;
+      }
+      sp.phase = (sp.phase + dt * 0.42) % 1;
+      const p = sp.phase;
+      sp.mesh.position.set(
+        sp.xOff + Math.sin(t * 2.2 + p * 6) * 0.06,
+        0.96 + p * 0.72,
+        sp.zOff + Math.cos(t * 1.8 + p * 5) * 0.04
+      );
+      sp.mesh.scale.setScalar(0.55 + p * 0.95);
+      sp.mesh.material.opacity = Math.sin(p * Math.PI) * 0.36;
     }
 
     // Spill droplets

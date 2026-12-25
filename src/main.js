@@ -24,7 +24,27 @@ if (GAME_CONFIG.couplePhotos[0].src) {
 
 // DOM Refs
 const titleOverlay = document.getElementById("titleOverlay");
+const loveDaysBadge = document.getElementById("loveDaysBadge");
+const titlePhotoThumb = document.getElementById("titlePhotoThumb");
 const playBtn = document.getElementById("playBtn");
+
+// Compute days together from 01/06/2022
+if (loveDaysBadge) {
+  const start = new Date(GAME_CONFIG.loveStartDate || "2022-06-01");
+  const days = Math.max(1, Math.floor((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24)));
+  loveDaysBadge.textContent = `❤️ Đã bên nhau ${days.toLocaleString("vi-VN")} ngày · Từ 01/06/2022`;
+}
+
+// Show mini Polaroid thumbnail of Couple Photo #1 on the Title Screen
+if (titlePhotoThumb && GAME_CONFIG.couplePhotos[0]?.src) {
+  const img = document.createElement("img");
+  img.src = GAME_CONFIG.couplePhotos[0].src;
+  img.alt = "Ảnh kỷ niệm hai đứa";
+  img.onerror = () => { titlePhotoThumb.classList.add("hidden"); };
+  titlePhotoThumb.appendChild(img);
+} else if (titlePhotoThumb) {
+  titlePhotoThumb.classList.add("hidden");
+}
 const titlePhotoBtn = document.getElementById("titlePhotoBtn");
 const hudStats = document.getElementById("hudStats");
 const coinStat = document.getElementById("coinStat");

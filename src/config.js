@@ -7,8 +7,9 @@
    Ảnh #1 cũng sẽ hiện trên khung Polaroid 3D đặt trên quầy bar!
    ===================================================================== */
 export const GAME_CONFIG = {
-  girlfriendName: "Công Chúa",
-  boyfriendName: "Anh Người Yêu",
+  girlfriendName: "Bibo",
+  boyfriendName: "Dabo",
+  loveStartDate: "2022-06-01", // 01/06/2022
 
   couplePhotos: [
     {
@@ -81,7 +82,7 @@ export const GAME_CONFIG = {
     bunny: { name: "Thỏ Bông", emoji: "🐰" },
     penguin: { name: "Cánh Cụt Pip", emoji: "🐧" },
     bear: { name: "Gấu Bơ", emoji: "🐻" },
-    boyfriend: { name: "Anh Người Yêu", emoji: "🥺" },
+    boyfriend: { name: "Dabi", emoji: "🥺" },
   },
 
   // Khách thú chờ tối đa bao nhiêu giây (hết giờ chỉ bị ít xu tip, KHÔNG thua game)

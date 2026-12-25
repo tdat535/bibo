@@ -5,7 +5,7 @@ export class Customer3D {
     this.scene = scene;
     this.type = type;
     this.mood = type === "boyfriend" ? "pleading" : "neutral";
-    this.baseY = 0.92;
+    this.baseY = 0.78;
 
     this.walkState = "idle"; // idle | in | out
     this.walkTimer = 0;

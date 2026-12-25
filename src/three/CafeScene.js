@@ -88,7 +88,7 @@ export class CafeScene {
     this.scene.add(warmRim);
 
     this.candleLight = new THREE.PointLight(0xffb36b, 1.25, 5.5);
-    this.candleLight.position.set(-1.18, 1.38, 0.55);
+    this.candleLight.position.set(-0.98, 1.38, 0.72);
     this.scene.add(this.candleLight);
 
     const cupLight = new THREE.PointLight(0xffd6e5, 0.9, 5);
@@ -188,37 +188,52 @@ export class CafeScene {
     topWall.position.set(0, 4.5, -2.5);
     this.scene.add(topWall);
 
-    // Cute 3D Christmas Wreath hanging on right wall
+    // Cute Lush 3D Christmas Wreath hanging on center window mullion (fluffy pine puffs + bow tails!)
     const wreath = new THREE.Group();
-    wreath.position.set(2.55, 2.75, -2.25);
-    const wRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.32, 0.095, 10, 22),
-      new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.8 })
-    );
-    wreath.add(wRing);
-    const bowMat = new THREE.MeshStandardMaterial({ color: 0xe84a5f, roughness: 0.6 });
-    const bowCenter = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), bowMat);
-    bowCenter.position.set(0, -0.32, 0.08);
+    wreath.position.set(0.0, 2.55, -2.28);
+    const pineDark = new THREE.MeshStandardMaterial({ color: 0x1e5631, roughness: 0.85 });
+    const pineLight = new THREE.MeshStandardMaterial({ color: 0x2d7a4d, roughness: 0.82 });
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const puff = new THREE.Mesh(
+        new THREE.SphereGeometry(0.115 + (i % 2) * 0.02, 10, 10),
+        i % 2 === 0 ? pineDark : pineLight
+      );
+      puff.position.set(Math.cos(a) * 0.31, Math.sin(a) * 0.31, (i % 2) * 0.02);
+      wreath.add(puff);
+    }
+    const bowMat = new THREE.MeshStandardMaterial({ color: 0xe84a5f, roughness: 0.5 });
+    const bowCenter = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), bowMat);
+    bowCenter.position.set(0, -0.31, 0.11);
     wreath.add(bowCenter);
     [-1, 1].forEach((s) => {
-      const loop = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.05), bowMat);
-      loop.position.set(s * 0.11, -0.32, 0.07);
-      loop.rotation.z = s * 0.28;
+      const loop = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 10), bowMat);
+      loop.scale.set(1.3, 0.75, 0.5);
+      loop.position.set(s * 0.12, -0.3, 0.1);
+      loop.rotation.z = s * 0.25;
       wreath.add(loop);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.22, 0.03), bowMat);
+      tail.position.set(s * 0.07, -0.45, 0.09);
+      tail.rotation.z = s * 0.22;
+      wreath.add(tail);
     });
-    const berryMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.6 });
+    const orbCols = [0xffd166, 0xff5c77, 0xffe8a3, 0xff5c77, 0xffd166, 0xffe8a3];
     for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2;
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), berryMat);
-      b.position.set(Math.cos(a) * 0.32, Math.sin(a) * 0.32, 0.09);
+      const a = (i / 6) * Math.PI * 2 + 0.3;
+      const col = orbCols[i];
+      const b = new THREE.Mesh(
+        new THREE.SphereGeometry(0.048, 10, 10),
+        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.25 })
+      );
+      b.position.set(Math.cos(a) * 0.31, Math.sin(a) * 0.31, 0.11);
       wreath.add(b);
     }
     this.scene.add(wreath);
 
-    // Cute 3D Chalkboard Café Sign on Left Counter
+    // Cute 3D Chalkboard Café Sign on Left Counter (inside portrait frame!)
     const signGroup = new THREE.Group();
-    signGroup.position.set(-1.68, 1.24, 0.85);
-    signGroup.rotation.y = 0.42;
+    signGroup.position.set(-0.92, 1.22, 0.28);
+    signGroup.rotation.y = 0.35;
     const signFrame = new THREE.Mesh(
       new THREE.BoxGeometry(0.58, 0.66, 0.05),
       new THREE.MeshStandardMaterial({ color: 0x7f4f24, roughness: 0.7 })
@@ -325,20 +340,20 @@ export class CafeScene {
       this.fairyBulbs.push(bulb);
     }
 
-    // Candle on left counter
+    // Candle on left counter (inside portrait frame!)
     const candleBody = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.15, 0.32, 16),
+      new THREE.CylinderGeometry(0.11, 0.12, 0.26, 16),
       new THREE.MeshStandardMaterial({ color: 0xfff5e4, roughness: 0.5 })
     );
-    candleBody.position.set(-1.35, 1.06, 0.65);
+    candleBody.position.set(-0.98, 1.03, 0.72);
     candleBody.castShadow = true;
     this.scene.add(candleBody);
 
     this.candleFlame = new THREE.Mesh(
-      new THREE.ConeGeometry(0.055, 0.14, 10),
+      new THREE.ConeGeometry(0.045, 0.12, 10),
       new THREE.MeshBasicMaterial({ color: 0xffcf56 })
     );
-    this.candleFlame.position.set(-1.35, 1.3, 0.65);
+    this.candleFlame.position.set(-0.98, 1.22, 0.72);
     this.scene.add(this.candleFlame);
 
     // Mini countertop tree
@@ -364,21 +379,29 @@ export class CafeScene {
   }
 
   _buildCounterPolaroid() {
-    // Sit neatly on the right-back corner behind the cup so both photo & cup are fully visible!
+    // Hang the 3D Polaroid cleanly in the open upper-right space above the cup (zero overlap!)
     const group = new THREE.Group();
-    group.position.set(0.82, 1.24, -0.35);
-    group.rotation.y = -0.26;
-    group.rotation.x = -0.06;
+    group.position.set(0.76, 2.24, -1.25);
+    group.rotation.y = -0.18;
+    group.rotation.z = 0.05;
+
+    // Cute hanging string & wooden clothespin at top
+    const pin = new THREE.Mesh(
+      new THREE.BoxGeometry(0.11, 0.14, 0.06),
+      new THREE.MeshStandardMaterial({ color: 0xd8a26a, roughness: 0.75 })
+    );
+    pin.position.set(0, 0.42, 0.02);
+    group.add(pin);
 
     const backing = new THREE.Mesh(
-      new THREE.BoxGeometry(0.68, 0.78, 0.04),
+      new THREE.BoxGeometry(0.74, 0.84, 0.04),
       new THREE.MeshStandardMaterial({ color: 0xfffaf5, roughness: 0.7 })
     );
     backing.castShadow = true;
     group.add(backing);
 
     this.photoPlaneMat = new THREE.MeshStandardMaterial({ color: 0xffe3ec, roughness: 0.5 });
-    const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), this.photoPlaneMat);
+    const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), this.photoPlaneMat);
     photoPlane.position.set(0, 0.06, 0.023);
     group.add(photoPlane);
 
@@ -386,8 +409,23 @@ export class CafeScene {
       new THREE.SphereGeometry(0.055, 10, 10),
       new THREE.MeshStandardMaterial({ color: 0xff5c8a, emissive: 0xff5c8a, emissiveIntensity: 0.35 })
     );
-    heartDot.position.set(0.26, 0.34, 0.03);
+    heartDot.position.set(0.29, 0.36, 0.03);
     group.add(heartDot);
+
+    // Subtle twinkling golden sparkles framing the couple's 3D Polaroid
+    this.polaroidSparkles = [];
+    const spMat = new THREE.MeshBasicMaterial({ color: 0xffe8a3 });
+    [
+      [-0.42, 0.34, 0.05],
+      [0.42, -0.26, 0.05],
+      [-0.4, -0.34, 0.05],
+      [0.4, 0.42, 0.05],
+    ].forEach(([sx, sy, sz]) => {
+      const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.042), spMat);
+      sp.position.set(sx, sy, sz);
+      group.add(sp);
+      this.polaroidSparkles.push(sp);
+    });
 
     group.traverse((o) => { o.userData.tapRole = "polaroid"; });
     this.scene.add(group);
@@ -483,75 +521,188 @@ export class CafeScene {
 
     if (id === "snowman") {
       group = new THREE.Group();
-      group.position.set(-0.95, 0.9, 1.0);
-      const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
-      const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), white);
-      b1.position.y = 0.16;
-      const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), white);
-      b2.position.y = 0.4;
+      group.position.set(-0.46, 0.9, 0.92);
+      const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, emissive: 0xfff5f8, emissiveIntensity: 0.14 });
+      const coal = new THREE.MeshStandardMaterial({ color: 0x2b1e24, roughness: 0.3 });
+      const blush = new THREE.MeshStandardMaterial({ color: 0xff9ebb, roughness: 0.8 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xe84a5f, roughness: 0.7 });
+      const wood = new THREE.MeshStandardMaterial({ color: 0x7f4f24, roughness: 0.85 });
+
+      const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 18), white);
+      b1.position.y = 0.14;
+      const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 18), white);
+      b2.position.y = 0.36;
+
+      // Coal eyes + rosy cheeks + belly buttons
+      [-1, 1].forEach((s) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), coal);
+        eye.position.set(s * 0.042, 0.385, 0.105);
+        group.add(eye);
+        const ck = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), blush);
+        ck.scale.set(1.2, 0.7, 0.5);
+        ck.position.set(s * 0.068, 0.355, 0.092);
+        group.add(ck);
+        // Little wooden twig arms
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, 0.16, 6), wood);
+        arm.position.set(s * 0.17, 0.2, 0.02);
+        arm.rotation.z = -s * 1.1;
+        group.add(arm);
+      });
+      [0.19, 0.12].forEach((by) => {
+        const btn = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 8), coal);
+        btn.position.set(0, by, 0.155);
+        group.add(btn);
+      });
+
+      // Carrot nose
       const nose = new THREE.Mesh(
-        new THREE.ConeGeometry(0.03, 0.12, 8),
+        new THREE.ConeGeometry(0.024, 0.1, 8),
         new THREE.MeshStandardMaterial({ color: 0xff8c00 })
       );
       nose.rotation.x = Math.PI / 2;
-      nose.position.set(0, 0.4, 0.14);
-      const scarf = new THREE.Mesh(
-        new THREE.TorusGeometry(0.11, 0.03, 8, 16),
-        new THREE.MeshStandardMaterial({ color: 0xe84a5f })
-      );
+      nose.position.set(0, 0.36, 0.135);
+
+      // Scarf + dangling tail
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.028, 8, 16), redMat);
       scarf.rotation.x = Math.PI / 2;
-      scarf.position.y = 0.3;
-      group.add(b1, b2, nose, scarf);
+      scarf.position.y = 0.27;
+      const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.11, 0.02), redMat);
+      scarfTail.position.set(0.075, 0.21, 0.1);
+      scarfTail.rotation.z = -0.18;
+
+      // Cute Black Top Hat with red ribbon
+      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.02, 16), coal);
+      hatBrim.position.y = 0.46;
+      const hatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.085, 0.12, 16), coal);
+      hatTop.position.y = 0.53;
+      const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.028, 16), redMat);
+      hatBand.position.y = 0.485;
+
+      group.add(b1, b2, nose, scarf, scarfTail, hatBrim, hatTop, hatBand);
       group.traverse((o) => { o.userData.tapRole = "snowman"; });
       this.snowmanGroup = group;
     } else if (id === "giftPile") {
       group = new THREE.Group();
-      group.position.set(1.15, 1.2, -2.25);
+      group.position.set(0.84, 1.18, -1.9);
       const boxes = [
-        [0, 0.15, 0, 0.32, 0.3, 0.32, 0xe84a5f],
-        [-0.26, 0.11, 0.08, 0.22, 0.22, 0.22, 0x52b788],
-        [0.05, 0.4, 0, 0.2, 0.2, 0.2, 0xffd166],
+        [0, 0.16, 0, 0.34, 0.32, 0.34, 0xe84a5f, 0xffd166],
+        [-0.28, 0.12, 0.08, 0.24, 0.24, 0.24, 0x52b788, 0xfff3d6],
+        [0.05, 0.43, 0, 0.22, 0.22, 0.22, 0xffb3c6, 0xe84a5f],
       ];
-      const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xfff3b0 });
-      boxes.forEach(([x, y, z, w, h, d, col]) => {
+      boxes.forEach(([x, y, z, w, h, d, col, ribCol]) => {
         const m = new THREE.Mesh(
           new THREE.BoxGeometry(w, h, d),
-          new THREE.MeshStandardMaterial({ color: col, roughness: 0.6 })
+          new THREE.MeshStandardMaterial({ color: col, roughness: 0.55 })
         );
         m.position.set(x, y, z);
         group.add(m);
-        const r = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.04, d + 0.02), ribbonMat);
-        r.position.set(x, y, z);
-        group.add(r);
+        const rMat = new THREE.MeshStandardMaterial({ color: ribCol, roughness: 0.4 });
+        const rx = new THREE.Mesh(new THREE.BoxGeometry(w + 0.018, h + 0.015, 0.045), rMat);
+        rx.position.set(x, y, z);
+        const rz = new THREE.Mesh(new THREE.BoxGeometry(0.045, h + 0.015, d + 0.018), rMat);
+        rz.position.set(x, y, z);
+        group.add(rx, rz);
+        // Cute 3D bow loops on top
+        [-1, 1].forEach((s) => {
+          const bow = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.016, 8, 12), rMat);
+          bow.position.set(x + s * 0.042, y + h / 2 + 0.032, z);
+          bow.rotation.y = s * 0.4;
+          group.add(bow);
+        });
       });
     } else if (id === "sleepingCat") {
       group = new THREE.Group();
-      group.position.set(0.95, 0.9, 1.05);
-      const catMat = new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.8 });
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), catMat);
-      body.scale.set(1.25, 0.68, 0.95);
-      body.position.y = 0.11;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), catMat);
-      head.position.set(-0.16, 0.15, 0.06);
+      group.position.set(-0.04, 0.9, 1.02);
+
+      // Soft pastel pink round cushion underneath!
+      const cushion = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.26, 0.055, 22),
+        new THREE.MeshStandardMaterial({ color: 0xffb3c6, roughness: 0.9 })
+      );
+      cushion.position.y = 0.028;
+      group.add(cushion);
+
+      const catMat = new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.78, emissive: 0xfff8f0, emissiveIntensity: 0.14 });
+      const spotMat = new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.8 });
+      const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff9ebb, roughness: 0.8 });
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 16), catMat);
+      body.scale.set(1.22, 0.68, 0.92);
+      body.position.set(0.03, 0.13, 0);
+
+      // Cute caramel calico spot on back
+      const spot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), spotMat);
+      spot.scale.set(1.2, 0.55, 0.9);
+      spot.position.set(0.08, 0.19, -0.02);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), catMat);
+      head.scale.set(1.08, 0.95, 1);
+      head.position.set(-0.12, 0.17, 0.05);
+
+      // Painted peaceful sleeping face ("u ω u" + blush)
+      const fCv = document.createElement("canvas");
+      fCv.width = 128;
+      fCv.height = 96;
+      const fctx = fCv.getContext("2d");
+      fctx.fillStyle = "rgba(255,140,170,0.65)";
+      fctx.beginPath();
+      fctx.arc(28, 60, 12, 0, Math.PI * 2);
+      fctx.arc(100, 60, 12, 0, Math.PI * 2);
+      fctx.fill();
+      fctx.strokeStyle = "#4a2838";
+      fctx.lineWidth = 5;
+      fctx.lineCap = "round";
+      fctx.beginPath();
+      fctx.arc(40, 48, 11, 0.15 * Math.PI, 0.85 * Math.PI);
+      fctx.stroke();
+      fctx.beginPath();
+      fctx.arc(88, 48, 11, 0.15 * Math.PI, 0.85 * Math.PI);
+      fctx.stroke();
+      fctx.beginPath();
+      fctx.arc(64, 62, 6, 0.1 * Math.PI, 0.9 * Math.PI);
+      fctx.stroke();
+      const faceMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.16, 0.12),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(fCv), transparent: true })
+      );
+      faceMesh.position.set(-0.12, 0.16, 0.16);
+      group.add(faceMesh);
+
+      // Cute ears with pink inner triangles
       [-1, 1].forEach((s) => {
-        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.09, 4), catMat);
-        ear.position.set(-0.16 + s * 0.06, 0.26, 0.06);
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.085, 4), s === 1 ? spotMat : catMat);
+        ear.position.set(-0.12 + s * 0.06, 0.27, 0.05);
+        ear.rotation.z = -s * 0.2;
         group.add(ear);
+        const inn = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.05, 4), pinkMat);
+        inn.position.set(-0.12 + s * 0.06, 0.265, 0.068);
+        inn.rotation.z = -s * 0.2;
+        group.add(inn);
       });
-      const tail = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.028, 8, 16, Math.PI), catMat);
+
+      // Red collar + gold bell + curled tail
+      const collar = new THREE.Mesh(
+        new THREE.TorusGeometry(0.095, 0.018, 8, 16),
+        new THREE.MeshStandardMaterial({ color: 0xe84a5f })
+      );
+      collar.position.set(-0.04, 0.15, 0.04);
+      collar.rotation.y = Math.PI / 2;
+      const tail = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.024, 8, 16, Math.PI), spotMat);
       tail.rotation.x = Math.PI / 2;
-      tail.position.set(0.08, 0.07, 0.08);
-      group.add(body, head, tail);
+      tail.position.set(0.08, 0.09, 0.08);
+
+      group.add(body, spot, head, collar, tail);
       group.traverse((o) => { o.userData.tapRole = "sleepingCat"; });
       this.sleepingCatMesh = body;
       this.sleepingCatGroup = group;
     } else if (id === "bigTree") {
       group = new THREE.Group();
-      group.position.set(-1.9, 0, -1.6);
-      const pineMat = new THREE.MeshStandardMaterial({ color: 0x1e5631, roughness: 0.85 });
+      group.position.set(-1.12, 0.35, -1.65);
+      const pineMat = new THREE.MeshStandardMaterial({ color: 0x1e5631, roughness: 0.82 });
+      const snowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, emissive: 0xffffff, emissiveIntensity: 0.15 });
       const trunk = new THREE.Mesh(
         new THREE.CylinderGeometry(0.14, 0.18, 0.5, 10),
-        new THREE.MeshStandardMaterial({ color: 0x5c3a21 })
+        new THREE.MeshStandardMaterial({ color: 0x6b3e26 })
       );
       trunk.position.y = 0.25;
       group.add(trunk);
@@ -560,18 +711,31 @@ export class CafeScene {
         [0.54, 0.82, 1.48],
         [0.36, 0.68, 1.98],
       ].forEach(([r, h, y]) => {
-        const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 14), pineMat);
+        const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 16), pineMat);
         c.position.y = y;
         group.add(c);
+        // Snow-frosted trim ring along each tier
+        const snowTrim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.95, 0.04, 8, 22), snowMat);
+        snowTrim.rotation.x = Math.PI / 2;
+        snowTrim.position.y = y - h / 2 + 0.04;
+        group.add(snowTrim);
       });
+      // Bright Golden Star on top!
+      const topStar = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.16),
+        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 1.4 })
+      );
+      topStar.position.y = 2.42;
+      group.add(topStar);
+
       const colors = [0xff5c8a, 0xffd166, 0x80ed99, 0xa2d2ff];
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 4;
-        const y = 0.72 + i * 0.14;
-        const r = 0.62 - i * 0.045;
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 5;
+        const y = 0.66 + i * 0.115;
+        const r = 0.64 - i * 0.036;
         const col = colors[i % colors.length];
         const b = new THREE.Mesh(
-          new THREE.SphereGeometry(0.05, 10, 10),
+          new THREE.SphereGeometry(0.055, 10, 10),
           new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.3 })
         );
         b.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
@@ -736,6 +900,15 @@ export class CafeScene {
     if (this.snowmanBounce > 0 && this.snowmanGroup) {
       this.snowmanBounce = Math.max(0, this.snowmanBounce - dt);
       this.snowmanGroup.position.y = 0.9 + Math.sin((this.snowmanBounce / 0.55) * Math.PI) * 0.18;
+    }
+
+    // Gentle twinkle around 3D Polaroid photo frame
+    if (this.polaroidSparkles) {
+      this.polaroidSparkles.forEach((sp, i) => {
+        sp.rotation.y += dt * 1.8;
+        const sc = 0.55 + Math.abs(Math.sin(t * 2.4 + i * 1.4)) * 0.7;
+        sp.scale.setScalar(sc);
+      });
     }
 
     // Decor pop-in spring animations

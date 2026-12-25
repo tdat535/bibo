@@ -155,9 +155,16 @@ export class Modals {
     }
   }
 
+  getDaysTogether() {
+    const start = new Date(GAME_CONFIG.loveStartDate || "2022-06-01");
+    const now = new Date();
+    return Math.max(1, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+  }
+
   downloadSnapshot() {
+    const days = this.getDaysTogether().toLocaleString("vi-VN");
     const url = this.scene.capturePolaroidDataUrl(
-      `🎄 Tiệm Trà Sữa ${GAME_CONFIG.girlfriendName} · Noel 2026 💖`
+      `❤️ ${days} ngày bên nhau · Tiệm Trà Sữa Noel 2026 🎄`
     );
     const a = document.createElement("a");
     a.href = url;
@@ -280,7 +287,7 @@ export class Modals {
       this.shopList.appendChild(row);
     });
 
-    addSection("🎩 Phụ kiện 3D cho Anh Người Yêu");
+    addSection("🎩 Phụ kiện 3D cho Dabi");
     GAME_CONFIG.accessoryShop.forEach((item) => {
       const owned = state.ownsAccessory(item.id);
       const equipped = state.equippedAccessory === item.id;
