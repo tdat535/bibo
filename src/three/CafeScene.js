@@ -764,7 +764,7 @@ export class CafeScene {
     if (role === "snowman") this.snowmanBounce = 0.55;
   }
 
-  capturePolaroidDataUrl(caption = "🎄 Tiệm Trà Sữa Đêm Đông · Noel 2026 💖") {
+  capturePolaroidDataUrl(caption = "🎄 Tiệm Trà Sữa Dabi · Noel 2026 💖") {
     this.renderer.render(this.scene, this.camera);
     const src = this.canvas;
     const out = document.createElement("canvas");

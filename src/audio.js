@@ -1,43 +1,63 @@
-// Cozy RPG Chiptune / Music Box Audio Engine (100% Offline Web Audio API)
+// Cozy Polyphonic Christmas Music Box & Warm Lo-Fi Café Piano (100% Offline Web Audio API)
 class SoundEngine {
   constructor() {
     this.ctx = null;
+    this.master = null;
+    this.reverbIn = null;
     this.bgmPlaying = false;
     this.bgmTimer = null;
     this.noteIdx = 0;
-
     this.trackIdx = 0;
+
+    // Each step: [melodyHz, durationMs, optionalChordHzArray]
     this.tracks = [
       {
-        name: "We Wish You a Merry Christmas",
-        notes: [
-          [392.0, 260], [523.25, 260], [523.25, 140], [587.33, 140], [523.25, 140], [493.88, 140],
-          [440.0, 260], [440.0, 260], [440.0, 260],
-          [587.33, 260], [587.33, 140], [659.25, 140], [587.33, 140], [523.25, 140],
-          [493.88, 260], [392.0, 260], [392.0, 260],
-          [659.25, 260], [659.25, 140], [698.46, 140], [659.25, 140], [587.33, 140],
-          [523.25, 260], [440.0, 260], [392.0, 140], [392.0, 140],
-          [440.0, 260], [587.33, 260], [493.88, 260], [523.25, 520], [0, 280],
+        name: "We Wish You a Merry Christmas 🎄",
+        steps: [
+          [392.0, 320, [196.0, 246.94, 293.66]],
+          [523.25, 320, [261.63, 329.63, 392.0]],
+          [523.25, 165], [587.33, 165], [523.25, 165], [493.88, 165],
+          [440.0, 320, [220.0, 261.63, 329.63]], [440.0, 320], [440.0, 320],
+          [587.33, 320, [293.66, 349.23, 440.0]],
+          [587.33, 165], [659.25, 165], [587.33, 165], [523.25, 165],
+          [493.88, 320, [196.0, 246.94, 293.66]], [392.0, 320], [392.0, 320],
+          [659.25, 320, [261.63, 329.63, 392.0]],
+          [659.25, 165], [698.46, 165], [659.25, 165], [587.33, 165],
+          [523.25, 320, [220.0, 261.63, 329.63]], [440.0, 320],
+          [392.0, 165], [392.0, 165],
+          [440.0, 320, [174.61, 220.0, 261.63]],
+          [587.33, 320, [196.0, 246.94, 293.66]],
+          [493.88, 320],
+          [523.25, 680, [261.63, 329.63, 392.0, 493.88]],
+          [0, 320],
         ],
       },
       {
-        name: "Jingle Bells",
-        notes: [
-          [659.25, 220], [659.25, 220], [659.25, 440],
-          [659.25, 220], [659.25, 220], [659.25, 440],
-          [659.25, 220], [783.99, 220], [523.25, 320], [587.33, 120], [659.25, 640],
-          [698.46, 220], [698.46, 220], [698.46, 320], [698.46, 120],
-          [698.46, 220], [659.25, 220], [659.25, 220], [659.25, 220],
-          [587.33, 220], [587.33, 220], [659.25, 220], [587.33, 440], [783.99, 440], [0, 280],
+        name: "Jingle Bells (Café Lo-Fi) 🔔",
+        steps: [
+          [659.25, 250, [261.63, 329.63, 392.0]], [659.25, 250], [659.25, 500],
+          [659.25, 250, [261.63, 329.63, 392.0]], [659.25, 250], [659.25, 500],
+          [659.25, 250, [261.63, 329.63, 392.0]], [783.99, 250], [523.25, 360], [587.33, 140],
+          [659.25, 760, [261.63, 329.63, 392.0, 493.88]],
+          [698.46, 250, [174.61, 220.0, 261.63]], [698.46, 250], [698.46, 360], [698.46, 140],
+          [698.46, 250, [261.63, 329.63, 392.0]], [659.25, 250], [659.25, 250], [659.25, 250],
+          [587.33, 250, [196.0, 246.94, 293.66]], [587.33, 250], [659.25, 250], [587.33, 460],
+          [783.99, 520, [196.0, 246.94, 349.23]],
+          [0, 280],
         ],
       },
       {
-        name: "Silent Night",
-        notes: [
-          [392.0, 420], [440.0, 180], [392.0, 320], [329.63, 700],
-          [392.0, 420], [440.0, 180], [392.0, 320], [329.63, 700],
-          [587.33, 460], [587.33, 260], [493.88, 700],
-          [523.25, 460], [523.25, 260], [392.0, 700], [0, 320],
+        name: "Silent Night (Mơ Màng) ❄️",
+        steps: [
+          [392.0, 480, [196.0, 246.94, 293.66]], [440.0, 200], [392.0, 340],
+          [329.63, 860, [196.0, 246.94, 293.66]],
+          [392.0, 480, [196.0, 246.94, 293.66]], [440.0, 200], [392.0, 340],
+          [329.63, 860, [196.0, 246.94, 293.66]],
+          [587.33, 520, [293.66, 369.99, 440.0]], [587.33, 260],
+          [493.88, 860, [196.0, 246.94, 293.66]],
+          [523.25, 520, [261.63, 329.63, 392.0]], [523.25, 260],
+          [392.0, 920, [196.0, 246.94, 293.66]],
+          [0, 360],
         ],
       },
     ];
@@ -46,9 +66,93 @@ class SoundEngine {
   ensure() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
-    if (!this.ctx) this.ctx = new AC();
+    if (!this.ctx) {
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.85;
+      this.master.connect(this.ctx.destination);
+
+      // Warm cozy café reverb / echo bus
+      const delay = this.ctx.createDelay();
+      delay.delayTime.value = 0.24;
+      const fb = this.ctx.createGain();
+      fb.gain.value = 0.28;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 1800;
+
+      this.reverbIn = this.ctx.createGain();
+      this.reverbIn.gain.value = 0.35;
+      this.reverbIn.connect(delay);
+      delay.connect(lp);
+      lp.connect(fb);
+      fb.connect(delay);
+      lp.connect(this.master);
+    }
     if (this.ctx.state === "suspended") this.ctx.resume();
     return true;
+  }
+
+  // Dreamy Celesta / Music Box voice (fundamental + soft harmonic overtone + gentle bell decay)
+  playCelesta(freq, durMs) {
+    if (!this.ctx || freq <= 0) return;
+    const now = this.ctx.currentTime;
+    const release = Math.max(0.45, durMs / 1000 + 0.35);
+
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0008, now);
+    g.gain.linearRampToValueAtTime(0.068, now + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0006, now + release);
+    g.connect(this.master);
+    g.connect(this.reverbIn);
+
+    const osc1 = this.ctx.createOscillator();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq, now);
+    osc1.connect(g);
+    osc1.start(now);
+    osc1.stop(now + release + 0.04);
+
+    // Subtle bell shimmer overtone (2x frequency, quiet)
+    const g2 = this.ctx.createGain();
+    g2.gain.setValueAtTime(0.0004, now);
+    g2.gain.linearRampToValueAtTime(0.016, now + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0002, now + release * 0.55);
+    g2.connect(this.master);
+
+    const osc2 = this.ctx.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2, now);
+    osc2.connect(g2);
+    osc2.start(now);
+    osc2.stop(now + release * 0.6);
+  }
+
+  // Warm soft Lo-Fi Rhodes chord pad underneath
+  playWarmChord(freqs, durSec = 1.2) {
+    if (!this.ctx || !freqs || !freqs.length) return;
+    const now = this.ctx.currentTime;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 950;
+
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0005, now);
+    g.gain.linearRampToValueAtTime(0.022, now + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0006, now + durSec);
+
+    lp.connect(g);
+    g.connect(this.master);
+    g.connect(this.reverbIn);
+
+    freqs.forEach((f) => {
+      const osc = this.ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(f, now);
+      osc.connect(lp);
+      osc.start(now);
+      osc.stop(now + durSec + 0.05);
+    });
   }
 
   tone(freq, durMs, type = "triangle", vol = 0.045) {
@@ -62,7 +166,7 @@ class SoundEngine {
     gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + durMs / 1000 + 0.14);
     osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    gain.connect(this.master);
     osc.start(now);
     osc.stop(now + durMs / 1000 + 0.16);
   }
@@ -72,11 +176,12 @@ class SoundEngine {
     this.bgmPlaying = true;
     const loop = () => {
       if (!this.bgmPlaying) return;
-      const notes = this.tracks[this.trackIdx].notes;
-      const [f, d] = notes[this.noteIdx % notes.length];
-      this.tone(f, d, "triangle", 0.036);
-      this.noteIdx = (this.noteIdx + 1) % notes.length;
-      this.bgmTimer = setTimeout(loop, d);
+      const steps = this.tracks[this.trackIdx].steps;
+      const [freq, dur, chord] = steps[this.noteIdx % steps.length];
+      if (chord) this.playWarmChord(chord, 1.35);
+      if (freq > 0) this.playCelesta(freq, dur);
+      this.noteIdx = (this.noteIdx + 1) % steps.length;
+      this.bgmTimer = setTimeout(loop, dur);
     };
     loop();
   }
@@ -118,15 +223,16 @@ class SoundEngine {
 
   pickup() {
     if (!this.ensure()) return;
-    this.tone(659.25, 110, "sine", 0.06);
-    setTimeout(() => this.tone(880, 120, "sine", 0.06), 75);
-    setTimeout(() => this.tone(1046.5, 200, "triangle", 0.06), 150);
+    this.playCelesta(659.25, 120);
+    setTimeout(() => this.playCelesta(880, 140), 75);
+    setTimeout(() => this.playCelesta(1046.5, 220), 150);
   }
 
   fanfare() {
     if (!this.ensure()) return;
+    this.playWarmChord([261.63, 329.63, 392.0, 493.88], 1.6);
     [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => {
-      setTimeout(() => this.tone(n, 240, "triangle", 0.065), i * 110);
+      setTimeout(() => this.playCelesta(n, 240), i * 105);
     });
   }
 
@@ -155,7 +261,7 @@ class SoundEngine {
 
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(this.ctx.destination);
+    gain.connect(this.master);
     src.start();
     this._pourNode = { src, filter, gain };
   }
@@ -168,7 +274,7 @@ class SoundEngine {
       this._pourNode.filter.disconnect();
       this._pourNode.gain.disconnect();
     } catch {
-      // ignore if already stopped
+      // ignore
     }
     this._pourNode = null;
   }
@@ -189,26 +295,26 @@ class SoundEngine {
 
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(this.ctx.destination);
+    gain.connect(this.master);
     src.start(now);
     src.stop(now + 0.085);
   }
 
   coin() {
     if (!this.ensure()) return;
-    this.tone(988, 80, "square", 0.03);
-    setTimeout(() => this.tone(1319, 140, "square", 0.03), 75);
+    this.playCelesta(988, 90);
+    setTimeout(() => this.playCelesta(1319, 160), 75);
   }
 
   star(i = 0) {
     if (!this.ensure()) return;
-    this.tone(523.25 * (1 + i * 0.25), 120, "triangle", 0.055);
+    this.playCelesta(523.25 * (1 + i * 0.25), 140);
   }
 
   door() {
     if (!this.ensure()) return;
-    this.tone(1568, 120, "sine", 0.05);
-    setTimeout(() => this.tone(2093, 200, "sine", 0.05), 110);
+    this.playCelesta(1568, 130);
+    setTimeout(() => this.playCelesta(2093, 220), 110);
   }
 }
 
