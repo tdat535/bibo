@@ -668,7 +668,11 @@ export class CafeScene {
     const h = window.innerHeight;
     const aspect = w / h;
     this.camera.aspect = aspect;
-    if (aspect < 0.85) {
+    if (aspect < 0.72) {
+      // Narrow portrait phones: pull camera back so counter props + Polaroid + character all fit!
+      this.baseCamZ = 6.15;
+      this.baseLookY = 1.42;
+    } else if (aspect < 0.95) {
       this.baseCamZ = 5.45;
       this.baseLookY = 1.48;
     } else if (aspect > 1.35) {
