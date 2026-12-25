@@ -279,7 +279,7 @@ function handleServe(cupData) {
   const accepted = !isVip || result.stars >= 3;
   const customerName = GAME_CONFIG.customers[order.customer].name;
 
-  scene.cup.serveTo(new THREE.Vector3(0, 1.85, -0.42), () => {
+  scene.cup.serveTo(new THREE.Vector3(-0.52, 1.68, -0.28), () => {
     phase = "result";
     if (accepted) {
       scene.customer?.setMood("happy");

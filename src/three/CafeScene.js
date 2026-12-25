@@ -154,20 +154,20 @@ export class CafeScene {
     trimEdge.position.set(0, 0.88, 1.85);
     this.scene.add(trimEdge);
 
-    // Cute Circular Pastel Lace Coaster instead of flat red rectangle!
+    // Cute Circular Pastel Lace Coaster directly under cup on right side!
     const coasterOuter = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.62, 0.64, 0.025, 32),
+      new THREE.CylinderGeometry(0.52, 0.54, 0.024, 32),
       new THREE.MeshStandardMaterial({ color: 0xfff8f2, roughness: 0.9 })
     );
-    coasterOuter.position.set(0, 0.912, 0.72);
+    coasterOuter.position.set(0.52, 0.912, 0.82);
     coasterOuter.receiveShadow = true;
     this.scene.add(coasterOuter);
 
     const coasterInner = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.51, 0.51, 0.03, 32),
+      new THREE.CylinderGeometry(0.42, 0.42, 0.028, 32),
       new THREE.MeshStandardMaterial({ color: 0xffb3c6, roughness: 0.85 })
     );
-    coasterInner.position.set(0, 0.916, 0.72);
+    coasterInner.position.set(0.52, 0.916, 0.82);
     coasterInner.receiveShadow = true;
     this.scene.add(coasterInner);
 
@@ -364,10 +364,11 @@ export class CafeScene {
   }
 
   _buildCounterPolaroid() {
+    // Sit neatly on the right-back corner behind the cup so both photo & cup are fully visible!
     const group = new THREE.Group();
-    group.position.set(1.06, 1.24, 0.48);
-    group.rotation.y = -0.32;
-    group.rotation.x = -0.08;
+    group.position.set(0.82, 1.24, -0.35);
+    group.rotation.y = -0.26;
+    group.rotation.x = -0.06;
 
     const backing = new THREE.Mesh(
       new THREE.BoxGeometry(0.68, 0.78, 0.04),
@@ -686,9 +687,9 @@ export class CafeScene {
     const aspect = w / h;
     this.camera.aspect = aspect;
     if (aspect < 0.72) {
-      // Narrow portrait phones: frame character ears/hat + cup + 3D Polaroid cleanly in center gap!
-      this.baseCamZ = 6.55;
-      this.baseLookY = 1.78;
+      // Narrow portrait phones: crisp framing of Customer (left) + Cup (right) + Polaroid (back-right)
+      this.baseCamZ = 6.1;
+      this.baseLookY = 1.62;
     } else if (aspect < 0.95) {
       this.baseCamZ = 5.45;
       this.baseLookY = 1.48;

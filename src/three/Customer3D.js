@@ -11,7 +11,7 @@ export class Customer3D {
     this.walkTimer = 0;
     this.walkDuration = 1.2;
     this.walkStartX = -4.5;
-    this.walkEndX = 0;
+    this.walkEndX = -0.58;
     this.walkCallback = null;
 
     this.happyTimer = 0;
@@ -20,7 +20,8 @@ export class Customer3D {
     this.accessoryGroup = null;
 
     this.group = new THREE.Group();
-    this.group.position.set(-4.5, this.baseY, -1.05);
+    this.group.position.set(-4.5, this.baseY, -0.85);
+    this.group.rotation.y = 0.22; // gently angled toward the cup & barista!
 
     this._buildBody();
     this.setMood(this.mood);
@@ -40,9 +41,16 @@ export class Customer3D {
     };
     const pal = palettes[this.type] || palettes.cat;
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: pal.body, roughness: 0.85 });
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.56, 1.05, 18), bodyMat);
-    torso.position.y = 0.52;
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: pal.body,
+      roughness: 0.82,
+      emissive: pal.body,
+      emissiveIntensity: 0.08,
+    });
+    // Chubby rounded plushie pear-body (Animal Crossing / Sanrio silhouette, NOT a sharp cylinder!)
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 20), bodyMat);
+    torso.scale.set(0.96, 1.05, 0.88);
+    torso.position.y = 0.46;
     torso.castShadow = true;
     this.group.add(torso);
 
@@ -57,28 +65,28 @@ export class Customer3D {
       this.group.add(belly);
     }
 
-    // Scarf for boyfriend & cat
+    // Scarf for boyfriend & cat (snug around chubby neck)
     if (this.type === "boyfriend" || this.type === "cat") {
       const scarf = new THREE.Mesh(
-        new THREE.TorusGeometry(0.41, 0.11, 10, 22),
+        new THREE.TorusGeometry(0.36, 0.095, 10, 22),
         new THREE.MeshStandardMaterial({ color: 0xe84a5f, roughness: 0.8 })
       );
       scarf.rotation.x = Math.PI / 2;
-      scarf.position.y = 1.02;
+      scarf.position.y = 0.9;
       this.group.add(scarf);
 
       const tail = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.42, 0.08),
+        new THREE.BoxGeometry(0.14, 0.34, 0.07),
         new THREE.MeshStandardMaterial({ color: 0xd6384d, roughness: 0.8 })
       );
-      tail.position.set(0.28, 0.8, 0.36);
-      tail.rotation.z = -0.12;
+      tail.position.set(0.22, 0.72, 0.34);
+      tail.rotation.z = -0.14;
       this.group.add(tail);
     }
 
-    // Head Group
+    // Head Group (cute chubby oval kawaii proportions!)
     this.head = new THREE.Group();
-    this.head.position.set(0, 1.52, 0);
+    this.head.position.set(0, 1.32, 0);
 
     const headMesh = new THREE.Mesh(
       new THREE.SphereGeometry(0.46, 28, 28),
@@ -89,6 +97,7 @@ export class Customer3D {
         emissiveIntensity: 0.14,
       })
     );
+    headMesh.scale.set(1.08, 0.94, 0.98);
     headMesh.castShadow = true;
     this.head.add(headMesh);
 
@@ -108,41 +117,41 @@ export class Customer3D {
 
     this.group.add(this.head);
 
-    // Arms + Cute Rounded Paws/Hands
-    const armGeo = new THREE.CapsuleGeometry(0.11, 0.42, 8, 12);
+    // Cute short stubby plushie arms tucked neatly at sides (NOT sticking out into cup!)
+    const armGeo = new THREE.CapsuleGeometry(0.095, 0.22, 8, 12);
     const armMat = new THREE.MeshStandardMaterial({ color: pal.arm, roughness: 0.85 });
     const pawColor = this.type === "boyfriend" ? 0xffe0cc : pal.head;
-    const pawMat = new THREE.MeshStandardMaterial({ color: pawColor, roughness: 0.7 });
+    const pawMat = new THREE.MeshStandardMaterial({ color: pawColor, roughness: 0.75 });
 
     [-1, 1].forEach((s) => {
       const arm = new THREE.Mesh(armGeo, armMat);
-      arm.position.set(s * 0.52, 0.62, 0.22);
-      arm.rotation.set(0.7, 0, -s * 0.28);
+      arm.position.set(s * 0.44, 0.56, 0.12);
+      arm.rotation.set(0.25, 0, s * 0.32);
       this.group.add(arm);
 
-      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 12), pawMat);
-      paw.position.set(s * 0.46, 0.44, 0.44);
+      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), pawMat);
+      paw.position.set(s * 0.48, 0.4, 0.2);
       this.group.add(paw);
     });
 
     // Cute white collar trim for Bunny & Bear
     if (this.type === "bunny" || this.type === "bear") {
       const collar = new THREE.Mesh(
-        new THREE.TorusGeometry(0.41, 0.075, 8, 20),
+        new THREE.TorusGeometry(0.36, 0.07, 8, 20),
         new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.85 })
       );
       collar.rotation.x = Math.PI / 2;
-      collar.position.y = 1.03;
+      collar.position.y = 0.9;
       this.group.add(collar);
     }
 
     // Little golden bell on Cat's scarf
     if (this.type === "cat") {
       const bell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.08, 12, 12),
+        new THREE.SphereGeometry(0.07, 12, 12),
         new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.5, roughness: 0.3 })
       );
-      bell.position.set(0, 0.94, 0.44);
+      bell.position.set(0, 0.83, 0.39);
       this.group.add(bell);
     }
   }
@@ -413,7 +422,7 @@ export class Customer3D {
     this.walkState = "in";
     this.walkTimer = 0;
     this.walkStartX = -4.5;
-    this.walkEndX = 0;
+    this.walkEndX = -0.58;
     this.walkCallback = onArrive || null;
   }
 

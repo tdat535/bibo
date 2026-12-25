@@ -3,7 +3,8 @@ import * as THREE from "three";
 export class Cup3D {
   constructor(scene) {
     this.scene = scene;
-    this.homePos = new THREE.Vector3(0, 0.92, 0.72);
+    // Place cup cleanly on the RIGHT side of counter — never blocking the customer on the left!
+    this.homePos = new THREE.Vector3(0.52, 0.92, 0.82);
 
     this.fill = 0;
     this.pouring = false;
@@ -51,6 +52,7 @@ export class Cup3D {
   _buildCup() {
     this.group = new THREE.Group();
     this.group.position.copy(this.homePos);
+    this.group.scale.setScalar(0.84);
 
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
@@ -194,20 +196,20 @@ export class Cup3D {
 
   _buildPitcher() {
     this.pitcherGroup = new THREE.Group();
-    this.pitcherGroup.position.set(1.6, 2.3, 0.72);
+    this.pitcherGroup.position.set(1.9, 2.2, 0.82);
     this.pitcherGroup.visible = false;
 
     const body = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.22, 0.28, 0.52, 18),
+      new THREE.CylinderGeometry(0.2, 0.25, 0.48, 18),
       new THREE.MeshStandardMaterial({ color: 0xfff8f0, roughness: 0.3 })
     );
     this.pitcherGroup.add(body);
 
     const handle = new THREE.Mesh(
-      new THREE.TorusGeometry(0.15, 0.035, 8, 16, Math.PI),
+      new THREE.TorusGeometry(0.14, 0.032, 8, 16, Math.PI),
       new THREE.MeshStandardMaterial({ color: 0xe84a5f })
     );
-    handle.position.set(0.24, 0, 0);
+    handle.position.set(0.22, 0, 0);
     handle.rotation.z = -Math.PI / 2;
     this.pitcherGroup.add(handle);
 
@@ -219,10 +221,10 @@ export class Cup3D {
       opacity: 0.88,
     });
     this.pourStream = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.035, 0.045, 1.15, 12),
+      new THREE.CylinderGeometry(0.03, 0.04, 1.05, 12),
       this.pourStreamMat
     );
-    this.pourStream.position.set(0.08, 1.65, 0.72);
+    this.pourStream.position.set(0.58, 1.56, 0.82);
     this.pourStream.visible = false;
     this.scene.add(this.pourStream);
   }
@@ -449,7 +451,7 @@ export class Cup3D {
   update(dt, t) {
     // 1. Pouring logic
     if (this.pouring) {
-      this.pitcherGroup.position.lerp(new THREE.Vector3(0.55, 2.25, 0.72), dt * 9);
+      this.pitcherGroup.position.lerp(new THREE.Vector3(1.02, 2.1, 0.82), dt * 9);
       this.pitcherGroup.rotation.z = THREE.MathUtils.lerp(this.pitcherGroup.rotation.z, 0.78, dt * 9);
       this.pourStream.visible = true;
       this.fill = Math.min(1, this.fill + 0.42 * dt);

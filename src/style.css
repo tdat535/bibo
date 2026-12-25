@@ -251,18 +251,7 @@ body {
 }
 
 .receipt-stamp {
-  position: absolute;
-  top: -8px;
-  right: 14px;
-  padding: 1px 7px;
-  border-radius: 6px;
-  border: 1.5px dashed #e84a5f;
-  background: #fff5f7;
-  color: #e84a5f;
-  font-size: 9px;
-  font-weight: 700;
-  transform: rotate(3deg);
-  letter-spacing: 0.4px;
+  display: none;
 }
 
 .ot-head {
