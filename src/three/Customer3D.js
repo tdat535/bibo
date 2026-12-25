@@ -81,8 +81,13 @@ export class Customer3D {
     this.head.position.set(0, 1.52, 0);
 
     const headMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.46, 24, 24),
-      new THREE.MeshStandardMaterial({ color: pal.head, roughness: 0.65 })
+      new THREE.SphereGeometry(0.46, 28, 28),
+      new THREE.MeshStandardMaterial({
+        color: pal.head,
+        roughness: 0.75,
+        emissive: pal.head,
+        emissiveIntensity: 0.14,
+      })
     );
     headMesh.castShadow = true;
     this.head.add(headMesh);
@@ -288,11 +293,21 @@ export class Customer3D {
     const ctx = this.faceCanvas.getContext("2d");
     ctx.clearRect(0, 0, 256, 192);
 
-    // Cheeks
-    ctx.fillStyle = "rgba(255, 130, 160, 0.65)";
+    // Soft dreamy kawaii cheeks
+    const blushGradL = ctx.createRadialGradient(54, 118, 4, 54, 118, 28);
+    blushGradL.addColorStop(0, "rgba(255, 120, 155, 0.72)");
+    blushGradL.addColorStop(1, "rgba(255, 120, 155, 0)");
+    ctx.fillStyle = blushGradL;
     ctx.beginPath();
-    ctx.ellipse(52, 118, 22, 12, 0, 0, Math.PI * 2);
-    ctx.ellipse(204, 118, 22, 12, 0, 0, Math.PI * 2);
+    ctx.arc(54, 118, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    const blushGradR = ctx.createRadialGradient(202, 118, 4, 202, 118, 28);
+    blushGradR.addColorStop(0, "rgba(255, 120, 155, 0.72)");
+    blushGradR.addColorStop(1, "rgba(255, 120, 155, 0)");
+    ctx.fillStyle = blushGradR;
+    ctx.beginPath();
+    ctx.arc(202, 118, 28, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.strokeStyle = "#331e24";
@@ -375,18 +390,20 @@ export class Customer3D {
       ctx.arc(128, 132, 12, Math.PI * 1.15, Math.PI * 1.85);
       ctx.stroke();
     } else {
-      // neutral friendly dot eyes + cute smile
+      // Big glossy kawaii anime eyes + tiny cute smile
       ctx.beginPath();
-      ctx.arc(78, 88, 12, 0, Math.PI * 2);
-      ctx.arc(178, 88, 12, 0, Math.PI * 2);
+      ctx.arc(78, 88, 16, 0, Math.PI * 2);
+      ctx.arc(178, 88, 16, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "#fff";
       ctx.beginPath();
-      ctx.arc(74, 83, 4.2, 0, Math.PI * 2);
-      ctx.arc(174, 83, 4.2, 0, Math.PI * 2);
+      ctx.arc(72, 81, 6, 0, Math.PI * 2);
+      ctx.arc(172, 81, 6, 0, Math.PI * 2);
+      ctx.arc(83, 94, 2.8, 0, Math.PI * 2);
+      ctx.arc(183, 94, 2.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(128, 118, 16, 0.18 * Math.PI, 0.82 * Math.PI);
+      ctx.arc(128, 114, 14, 0.2 * Math.PI, 0.8 * Math.PI);
       ctx.stroke();
     }
     this.faceTex.needsUpdate = true;

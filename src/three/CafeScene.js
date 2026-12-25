@@ -43,10 +43,10 @@ export class CafeScene {
 
   _initRenderer() {
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x162238);
-    this.scene.fog = new THREE.FogExp2(0x1b263b, 0.045);
+    this.scene.background = new THREE.Color(0x1c2848);
+    this.scene.fog = new THREE.FogExp2(0x233054, 0.032);
 
-    this.camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 60);
+    this.camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
     this.camera.position.set(0, 2.55, 4.9);
     this.camera.lookAt(0, 1.55, -0.35);
 
@@ -61,14 +61,15 @@ export class CafeScene {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.24;
   }
 
   _initLights() {
-    this.scene.add(new THREE.HemisphereLight(0xffe8d6, 0x2d1e36, 0.95));
+    // Warm creamy pastel ambient so characters glow like Japanese clay figures (no grey muddy shadows!)
+    this.scene.add(new THREE.HemisphereLight(0xfff5ea, 0xffd6e0, 1.35));
 
-    const key = new THREE.DirectionalLight(0xfff1d6, 1.55);
-    key.position.set(3.2, 5.5, 4.2);
+    const key = new THREE.DirectionalLight(0xfff6e8, 1.45);
+    key.position.set(2.5, 5.2, 4.8);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 0.5;
@@ -76,16 +77,22 @@ export class CafeScene {
     key.shadow.bias = -0.001;
     this.scene.add(key);
 
-    const warmRim = new THREE.PointLight(0xffb76b, 1.5, 10);
-    warmRim.position.set(-2.2, 3.2, -1.5);
+    // Soft rose-gold front fill light so faces & cup look bright and dreamy
+    const frontFill = new THREE.DirectionalLight(0xffe0eb, 0.65);
+    frontFill.position.set(-2.5, 2.8, 4.0);
+    this.scene.add(frontFill);
+
+    // Warm fairy-light rim
+    const warmRim = new THREE.PointLight(0xffcf87, 1.5, 11);
+    warmRim.position.set(-1.8, 3.3, -1.2);
     this.scene.add(warmRim);
 
-    this.candleLight = new THREE.PointLight(0xff9f43, 1.3, 5.5);
-    this.candleLight.position.set(-1.35, 1.38, 0.65);
+    this.candleLight = new THREE.PointLight(0xffb36b, 1.25, 5.5);
+    this.candleLight.position.set(-1.18, 1.38, 0.55);
     this.scene.add(this.candleLight);
 
-    const cupLight = new THREE.PointLight(0xffccd5, 0.85, 5);
-    cupLight.position.set(0.6, 2.1, 2.2);
+    const cupLight = new THREE.PointLight(0xffd6e5, 0.9, 5);
+    cupLight.position.set(0.5, 2.2, 2.4);
     this.scene.add(cupLight);
   }
 
@@ -94,11 +101,12 @@ export class CafeScene {
     cv.width = 256;
     cv.height = 256;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = "#8d583a";
+    // Bright warm Nordic maple/peach oak wood
+    ctx.fillStyle = "#e6be9a";
     ctx.fillRect(0, 0, 256, 256);
-    for (let y = 0; y < 256; y += 6) {
-      ctx.fillStyle = y % 12 === 0 ? "rgba(60, 30, 15, 0.16)" : "rgba(255, 220, 185, 0.08)";
-      ctx.fillRect(0, y, 256, 3);
+    for (let y = 0; y < 256; y += 8) {
+      ctx.fillStyle = y % 16 === 0 ? "rgba(180, 120, 80, 0.12)" : "rgba(255, 245, 235, 0.18)";
+      ctx.fillRect(0, y, 256, 4);
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -111,11 +119,11 @@ export class CafeScene {
     cv.width = 256;
     cv.height = 256;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = "#5c3645";
+    // Soft warm latte-blush café wallpaper instead of dark muddy brown
+    ctx.fillStyle = "#8a5a68";
     ctx.fillRect(0, 0, 256, 256);
-    // Soft cozy vertical café stripes
     for (let x = 0; x < 256; x += 32) {
-      ctx.fillStyle = "rgba(255, 224, 232, 0.08)";
+      ctx.fillStyle = "rgba(255, 236, 240, 0.14)";
       ctx.fillRect(x, 0, 14, 256);
     }
     const tex = new THREE.CanvasTexture(cv);
@@ -146,13 +154,22 @@ export class CafeScene {
     trimEdge.position.set(0, 0.88, 1.85);
     this.scene.add(trimEdge);
 
-    const matMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(1.55, 0.025, 1.32),
-      new THREE.MeshStandardMaterial({ color: 0xd94e5a, roughness: 0.88 })
+    // Cute Circular Pastel Lace Coaster instead of flat red rectangle!
+    const coasterOuter = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.62, 0.64, 0.025, 32),
+      new THREE.MeshStandardMaterial({ color: 0xfff8f2, roughness: 0.9 })
     );
-    matMesh.position.set(0, 0.91, 0.72);
-    matMesh.receiveShadow = true;
-    this.scene.add(matMesh);
+    coasterOuter.position.set(0, 0.912, 0.72);
+    coasterOuter.receiveShadow = true;
+    this.scene.add(coasterOuter);
+
+    const coasterInner = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.51, 0.51, 0.03, 32),
+      new THREE.MeshStandardMaterial({ color: 0xffb3c6, roughness: 0.85 })
+    );
+    coasterInner.position.set(0, 0.916, 0.72);
+    coasterInner.receiveShadow = true;
+    this.scene.add(coasterInner);
 
     // Cozy striped wallpaper back walls framing window
     const wallMat = new THREE.MeshStandardMaterial({
