@@ -103,16 +103,16 @@ export class Customer3D {
 
     this._addHeadFeatures();
 
-    // Dynamic Face Plane
+    // Dynamic Face Plane (placed cleanly in front of oval head sphere so zero z-fighting/clipping!)
     this.faceCanvas = document.createElement("canvas");
     this.faceCanvas.width = 256;
     this.faceCanvas.height = 192;
     this.faceTex = new THREE.CanvasTexture(this.faceCanvas);
     const facePlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.62, 0.46),
-      new THREE.MeshBasicMaterial({ map: this.faceTex, transparent: true })
+      new THREE.PlaneGeometry(0.54, 0.4),
+      new THREE.MeshBasicMaterial({ map: this.faceTex, transparent: true, depthWrite: false })
     );
-    facePlane.position.set(0, -0.02, 0.448);
+    facePlane.position.set(0, -0.04, 0.462);
     this.head.add(facePlane);
 
     this.group.add(this.head);
@@ -159,43 +159,45 @@ export class Customer3D {
   _addHeadFeatures() {
     if (this.type === "boyfriend") {
       const hairMat = new THREE.MeshStandardMaterial({ color: 0x2f2228, roughness: 0.9 });
+      // Hair cap cleanly above eyebrows & scaled to match oval head (no black visor!)
       const hair = new THREE.Mesh(
-        new THREE.SphereGeometry(0.48, 22, 22, 0, Math.PI * 2, 0, Math.PI * 0.58),
+        new THREE.SphereGeometry(0.47, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.4),
         hairMat
       );
-      hair.rotation.x = -0.22;
+      hair.scale.set(1.09, 0.95, 0.99);
+      hair.rotation.x = -0.18;
       this.head.add(hair);
 
-      // Cute fluffy bangs tufts across forehead
-      [-0.18, 0, 0.18].forEach((bx, i) => {
-        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), hairMat);
-        tuft.scale.set(1.1, 0.7, 0.8);
-        tuft.position.set(bx, 0.26 - (i === 1 ? 0.03 : 0), 0.37);
+      // Cute fluffy bangs neatly tucked under the hat trim (above eyes)
+      [-0.16, 0, 0.16].forEach((bx, i) => {
+        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), hairMat);
+        tuft.scale.set(1.15, 0.62, 0.65);
+        tuft.position.set(bx, 0.19 - (i === 1 ? 0.02 : 0), 0.4);
         this.head.add(tuft);
       });
 
       this.santaHatGroup = new THREE.Group();
       const hatCone = new THREE.Mesh(
-        new THREE.ConeGeometry(0.42, 0.72, 18),
+        new THREE.ConeGeometry(0.4, 0.68, 18),
         new THREE.MeshStandardMaterial({ color: 0xe84a5f, roughness: 0.75 })
       );
-      hatCone.position.set(-0.08, 0.52, -0.06);
-      hatCone.rotation.z = 0.28;
+      hatCone.position.set(-0.08, 0.54, -0.06);
+      hatCone.rotation.z = 0.26;
       this.santaHatGroup.add(hatCone);
 
       const trim = new THREE.Mesh(
-        new THREE.TorusGeometry(0.4, 0.085, 10, 22),
+        new THREE.TorusGeometry(0.39, 0.08, 10, 22),
         new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 })
       );
       trim.rotation.x = Math.PI / 2;
-      trim.position.set(-0.02, 0.24, -0.02);
+      trim.position.set(-0.02, 0.28, -0.02);
       this.santaHatGroup.add(trim);
 
       const pom = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 12, 12),
+        new THREE.SphereGeometry(0.105, 12, 12),
         new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 })
       );
-      pom.position.set(-0.26, 0.84, -0.08);
+      pom.position.set(-0.25, 0.85, -0.08);
       this.santaHatGroup.add(pom);
       this.head.add(this.santaHatGroup);
     } else if (this.type === "cat") {
@@ -281,11 +283,12 @@ export class Customer3D {
       snout.scale.set(1.1, 0.8, 0.65);
       snout.position.set(0, -0.1, 0.4);
       this.head.add(snout);
-      // Cozy red beanie
+      // Cozy red beanie (matched to oval head)
       const beanie = new THREE.Mesh(
-        new THREE.SphereGeometry(0.47, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.45),
+        new THREE.SphereGeometry(0.47, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.4),
         new THREE.MeshStandardMaterial({ color: 0xd94e5a, roughness: 0.85 })
       );
+      beanie.scale.set(1.09, 0.95, 0.99);
       beanie.position.y = 0.08;
       this.head.add(beanie);
       const pom = new THREE.Mesh(
@@ -336,6 +339,13 @@ export class Customer3D {
       ctx.lineWidth = 7;
     }
 
+    const dot = (x, y, r, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
     if (mood === "happy") {
       ctx.beginPath();
       ctx.arc(78, 92, 18, Math.PI * 1.12, Math.PI * 1.88);
@@ -349,68 +359,52 @@ export class Customer3D {
     } else if (mood === "funny") {
       ctx.beginPath();
       ctx.moveTo(62, 74); ctx.lineTo(90, 90); ctx.lineTo(62, 106);
-      ctx.moveTo(194, 74); ctx.lineTo(166, 90); ctx.lineTo(194, 106);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(128, 130, 12, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(194, 74); ctx.lineTo(166, 90); ctx.lineTo(194, 106);
+      ctx.stroke();
+      dot(128, 130, 12, "#331e24");
     } else if (mood === "grumpy") {
       ctx.beginPath();
       ctx.moveTo(60, 88); ctx.lineTo(96, 92);
+      ctx.stroke();
+      ctx.beginPath();
       ctx.moveTo(196, 88); ctx.lineTo(160, 92);
       ctx.stroke();
-      // Wavy sulky mouth
       ctx.beginPath();
       ctx.moveTo(106, 132);
       ctx.quadraticCurveTo(118, 122, 128, 132);
       ctx.quadraticCurveTo(138, 142, 150, 132);
       ctx.stroke();
     } else if (mood === "sipping") {
-      ctx.beginPath();
-      ctx.arc(78, 86, 12, 0, Math.PI * 2);
-      ctx.arc(178, 86, 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(73, 81, 4.5, 0, Math.PI * 2);
-      ctx.arc(173, 81, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#d94e5a";
-      ctx.beginPath();
-      ctx.arc(128, 130, 10, 0, Math.PI * 2);
-      ctx.fill();
+      dot(78, 86, 13, "#331e24");
+      dot(178, 86, 13, "#331e24");
+      dot(73, 81, 4.8, "#ffffff");
+      dot(173, 81, 4.8, "#ffffff");
+      dot(128, 130, 10, "#d94e5a");
     } else if (mood === "pleading") {
-      ctx.beginPath();
-      ctx.arc(78, 88, 15, 0, Math.PI * 2);
-      ctx.arc(178, 88, 15, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(72, 81, 5.5, 0, Math.PI * 2);
-      ctx.arc(172, 81, 5.5, 0, Math.PI * 2);
-      ctx.arc(83, 94, 2.5, 0, Math.PI * 2);
-      ctx.arc(183, 94, 2.5, 0, Math.PI * 2);
-      ctx.fill();
+      dot(78, 88, 15, "#331e24");
+      dot(178, 88, 15, "#331e24");
+      dot(72, 81, 5.5, "#ffffff");
+      dot(172, 81, 5.5, "#ffffff");
+      dot(83, 94, 2.6, "#ffffff");
+      dot(183, 94, 2.6, "#ffffff");
       ctx.beginPath();
       ctx.moveTo(54, 62); ctx.quadraticCurveTo(74, 52, 92, 60);
+      ctx.stroke();
+      ctx.beginPath();
       ctx.moveTo(202, 62); ctx.quadraticCurveTo(182, 52, 164, 60);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(128, 132, 12, Math.PI * 1.15, Math.PI * 1.85);
       ctx.stroke();
     } else {
-      // Big glossy kawaii anime eyes + tiny cute smile
-      ctx.beginPath();
-      ctx.arc(78, 88, 16, 0, Math.PI * 2);
-      ctx.arc(178, 88, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(72, 81, 6, 0, Math.PI * 2);
-      ctx.arc(172, 81, 6, 0, Math.PI * 2);
-      ctx.arc(83, 94, 2.8, 0, Math.PI * 2);
-      ctx.arc(183, 94, 2.8, 0, Math.PI * 2);
-      ctx.fill();
+      dot(78, 88, 16, "#331e24");
+      dot(178, 88, 16, "#331e24");
+      dot(72, 81, 6, "#ffffff");
+      dot(172, 81, 6, "#ffffff");
+      dot(83, 94, 2.8, "#ffffff");
+      dot(183, 94, 2.8, "#ffffff");
       ctx.beginPath();
       ctx.arc(128, 114, 14, 0.2 * Math.PI, 0.8 * Math.PI);
       ctx.stroke();

@@ -177,8 +177,8 @@ export const GAME_CONFIG = {
   },
 
   finalLetter:
-    "Merry Christmas công chúa của anh! Xin lỗi em vì đôi lúc anh hơi vô tâm làm em buồn. Cảm ơn em đã luôn dịu dàng, đáng yêu và ở bên anh. Chúc mùa Giáng Sinh này của em thật nhiều tiếng cười, trà sữa uống thả ga và lúc nào cũng được anh yêu thương thật nhiều! 🎄💖",
+    "Merry Christmas công chúa của anh! Xin lỗi em vì đôi lúc anh hơi vô tâm làm em buồn. Cảm ơn em đã luôn dịu dàng, đáng yêu và ở bên anh. Chúc mùa Giáng Sinh này của em thật nhiều tiếng cười, thật nhiều hạnh phúc và lúc nào cũng được anh yêu thương thật nhiều! 🎄💖",
 
   replyMessage:
-    "Em vừa phá đảo ca làm đêm Noel ở tiệm trà sữa 3D của anh rồi nè 🧋💖 Hết dỗi rồi, mau đi mua trà sữa thật với dẫn em đi chơi Giáng Sinh đi! 🎄✨",
+    "Em vừa chơi xong tiệm trà sữa của anh rồi nè 🧋💖 Hết dỗi rồi, mau đi mua trà sữa thật với dẫn em đi chơi Giáng Sinh đi! 🎄✨",
 };
