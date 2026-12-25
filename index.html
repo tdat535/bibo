@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#162238" />
+  <title>Tiệm Trà Sữa Đêm Đông 3D — Ca Làm Giáng Sinh 🧋🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Full-Screen 3D Café Canvas -->
+  <canvas id="cafeCanvas"></canvas>
+
+  <!-- Title Overlay -->
+  <div id="titleOverlay" class="overlay">
+    <div class="title-card">
+      <div class="title-badge">🧋 THREE.JS 3D · CA LÀM ĐÊM GIÁNG SINH</div>
+      <h1>Tiệm Trà Sữa<br />Đêm Đông 3D</h1>
+      <p>
+        Quán mở cửa đón <strong>7 vị khách dễ thương</strong> (Mèo, Thỏ, Cánh Cụt, Gấu & <strong>Anh Người Yêu</strong>)! Rót trà đúng vạch, lắc ly, kiếm xu trang trí quán và mở khóa <strong>3 Ảnh Kỷ Niệm 2 Đứa</strong> nhé! 💖
+      </p>
+      <div class="title-actions">
+        <button id="playBtn" class="btn-play" type="button">MỞ QUÁN 🧋</button>
+        <button id="titlePhotoBtn" class="btn-sec" type="button">📷 Gắn thử ảnh 2 đứa lên quầy 3D</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Stats Bar -->
+  <header id="hudStats" class="hud-stats hidden">
+    <button class="stat-pill clickable" id="coinStat" type="button" title="Bấm để mở Cửa hàng">🪙 0</button>
+    <div class="stat-pill love" id="forgiveStat">💖 0%</div>
+    <div class="stat-pill combo hidden" id="comboStat">🔥 x2</div>
+    <button id="shopBtn" class="hud-btn" type="button" title="Cửa hàng trang trí & phụ kiện">🛍️ Shop</button>
+    <button id="reviewBtn" class="hud-btn" type="button" title="Sổ Review khách hàng">⭐</button>
+    <button id="snapBtn" class="hud-btn" type="button" title="Chụp ảnh Polaroid quán 3D">📸</button>
+    <button id="albumBtn" class="hud-btn" type="button" title="Xem / Gắn ảnh 2 đứa">🖼️</button>
+    <button id="bgmBtn" class="hud-btn" type="button" title="Đổi bài nhạc / Tắt nhạc">🎵</button>
+  </header>
+
+  <!-- Order Ticket (Café Receipt Style) -->
+  <aside id="orderTicket" class="order-ticket hidden">
+    <div class="receipt-stamp">NOEL 2026</div>
+    <div class="ot-head">
+      <div class="ot-who">
+        <span id="otAvatar" class="ot-avatar">🐱</span>
+        <strong id="otName">Mèo Mochi</strong>
+      </div>
+      <span id="otBadge" class="ot-badge">Đơn 1/7</span>
+    </div>
+    <p id="otLine" class="ot-line"></p>
+    <div id="otChips" class="ot-chips"></div>
+    <div id="otPatienceWrap" class="ot-patience">
+      <div id="otPatienceFill" class="ot-patience-fill"></div>
+    </div>
+  </aside>
+
+  <!-- 5-Step Barista Panel -->
+  <section id="baristaPanel" class="barista-panel hidden" aria-label="Quầy pha chế 5 bước"></section>
+
+  <!-- Floating Callout Text -->
+  <div id="floatText" class="float-text" aria-live="polite"></div>
+
+  <!-- Serve Result Card -->
+  <div id="resultCard" class="overlay hidden">
+    <div class="modal-card result-modal">
+      <h3 id="resTitle">✨ Tuyệt vời!</h3>
+      <div id="resStars" class="res-stars"></div>
+      <div id="resCoins" class="res-coins">+40 🪙</div>
+      <ul id="resMistakes" class="res-mistakes"></ul>
+      <button id="resContinueBtn" class="btn-play" type="button">Tiếp tục ▸</button>
+    </div>
+  </div>
+
+  <!-- Couple Photo Reward Modal -->
+  <div id="photoModal" class="overlay hidden">
+    <div class="modal-card">
+      <h3 id="pmTitle">📸 Tiền tip của anh!</h3>
+      <div id="pmImgWrap" class="pm-img-wrap"></div>
+      <p id="pmCaption" class="pm-caption"></p>
+      <div class="modal-btns">
+        <button id="pmPickBtn" class="btn-sec" type="button">📷 Gắn ảnh thử</button>
+        <button id="pmCloseBtn" class="btn-pri" type="button">Nhận ảnh & tiếp tục 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decor & Accessories Shop Modal -->
+  <div id="shopModal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>🛍️ Cửa Hàng Quán Noel</h3>
+      <div id="shopCoins" class="shop-coins">🪙 0 xu</div>
+      <div id="shopList" class="shop-list"></div>
+      <button id="shopCloseBtn" class="btn-sec full" type="button">Đóng lại</button>
+    </div>
+  </div>
+
+  <!-- Customer Reviews Modal -->
+  <div id="reviewModal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>⭐ Sổ Review Khách Hàng</h3>
+      <div id="reviewList" class="review-list"></div>
+      <button id="reviewCloseBtn" class="btn-sec full" type="button">Đóng sổ</button>
+    </div>
+  </div>
+
+  <!-- Grand Finale / Album Modal -->
+  <div id="finaleModal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>🎄 Merry Christmas, <span id="finName">Công Chúa</span>!</h3>
+      <div id="finSummary" class="fin-summary hidden"></div>
+      <div id="finGallery" class="fin-gallery"></div>
+      <p id="finLetter" class="fin-letter"></p>
+      <div class="fin-actions">
+        <button id="finCopyBtn" class="btn-play" type="button">Copy tin nhắn "Hết dỗi rồi" gửi anh 💌</button>
+        <button id="finSnapBtn" class="btn-sec" type="button">📸 Chụp ảnh Polaroid quán 3D tải về máy</button>
+        <button id="finEndlessBtn" class="btn-sec" type="button">♾️ Mở quán tiếp (Khách vô hạn cày xu)</button>
+        <button id="finReplayBtn" class="btn-sec" type="button">Chơi lại ca cốt truyện ↺</button>
+        <button id="finCloseBtn" class="btn-sec" type="button">Ngắm quán 3D tiếp ❄️</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="photoPicker" type="file" accept="image/*" class="hidden" />
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
